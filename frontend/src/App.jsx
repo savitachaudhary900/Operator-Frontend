@@ -7,13 +7,12 @@ import MachineBrekDown from "./componenet/MachineBrekDown";
 import UpdateBrDetails from "./componenet/UpdateBrDetails";
 import UpDateQA from "./componenet/UpDateQA";
 
+import React from "react"
 function App() {
-  
-
 
   return (
     <>
-
+     
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -26,7 +25,7 @@ function App() {
           <Route path="UpdateBrDetails" element={<UpdateBrDetails />} />
           <Route path="UpDateQA" element={<UpDateQA />} />
         </Routes>
-      </BrowserRouter>
+      </BrowserRouter> 
     </>
   )
 }

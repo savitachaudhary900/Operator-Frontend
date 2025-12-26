@@ -1,16 +1,29 @@
 import React from 'react'
 import { FaPeopleRoof } from "react-icons/fa6";
 import image from '../assets/image.png'
+import axios from 'axios';
+import { useEffect, useState } from "react";
+
+
 function RuningBatch() {
+
+    const [myData, setMyData] = useState([]);
+
+    useEffect(() => {
+        axios.get("http://192.168.171.1:5173/getUsers")
+            .then((res) => setMyData(res.data.data))
+    }, [])
+
+
     return (
 
 
         <div className='bg-sky-950 w-screen h-screen'>
             <div className="div">
-                 <nav className='bg-slate-300 justify-between flex shadow-3xl p-3 '>
-                <button className='bg-black px-7 py-3 rounded-xl p-2 text-white font-bold text-xl m-3'>Home</button>
-                <button className='bg-black px-7 py-3 roundex-xl p-2 text-white font-bold text-xl m-3 rounded-xl'>Back</button>
-            </nav>
+                <nav className='bg-slate-300 justify-between flex shadow-3xl p-3 '>
+                    <button className='bg-black px-7 py-3 rounded-xl p-2 text-white font-bold text-xl m-3'>Home</button>
+                    <button className='bg-black px-7 py-3 roundex-xl p-2 text-white font-bold text-xl m-3 rounded-xl'>Back</button>
+                </nav>
             </div>
             <div>
 
@@ -27,9 +40,9 @@ function RuningBatch() {
 
                 <div className="div1 border border-dashed rounded-3xl  p-36 m-24">
                     <div className=' flex justify-between  gap-10 text-white text-3xl font-bold'>
-                        <ul className='border p-3 shadow-2xl'>Target Production: <p className='text-yellow-500 ml-28 mt-3 text-4xl'>XXXXX</p></ul>
-                        <ul className='border p-3  shadow-2xl'>Complate Production:<p className='text-yellow-500 ml-28 mt-3 text-4xl'>XXXXX</p></ul>
-                        <ul className='border p-3  shadow-2xl'>Pending Production:<p className='text-yellow-500 ml-28 mt-3 text-4xl'>XXXXX</p></ul>
+                        <ul className='border p-3 shadow-2xl'>Target Production: <p className='text-yellow-500 ml-28 mt-3 text-4xl'>{myData[0]?.target_production}</p></ul>
+                        <ul className='border p-3  shadow-2xl'>Complate Production:<p className='text-yellow-500 ml-28 mt-3 text-4xl'>{myData[0]?.complite_production}</p></ul>
+                        <ul className='border p-3  shadow-2xl'>Pending Production:<p className='text-yellow-500 ml-28 mt-3 text-4xl'>{myData[0]?.panding_production}</p></ul>
                     </div>
                     <div className='flex justify-between p-14 m-3 text-white  font-semibold text-2xl gap-16  '>
 
@@ -45,12 +58,12 @@ function RuningBatch() {
                         <br /><br /><br />
                         <div className=''>
                             <br />
-                            <p>Auto Incremental Value</p>   <br />
-                            <p>Auto Populated</p>   <br />
-                            <p>Auto  Populated</p>   <br />
-                            <p>Auto  Populated</p>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>
+                            <p>{myData[4]?.batch_id}</p>   <br />
+                            <p>{myData[2]?.machine_id}</p>   <br />
+                            <p>{myData[4]?.operator_id}</p>   <br />
+                            <p>{myData[4]?.shift_id}</p>   <br />
+                            <p>{myData[4]?.production_date}</p>   <br />
+                            <p>{myData[0]?.downtime_start}</p>
                         </div>
                         <br />
                         <div>   <br />
@@ -63,12 +76,12 @@ function RuningBatch() {
 
                         </div> <br />
                         <div>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>   <br />
-                            <p>Auto Filled</p>
+                            <p>{myData[4]?.end_customer_name}</p>   <br />
+                            <p>{myData[4]?.part_id}</p>   <br />
+                            <p>{myData[4]?.program_id}</p>   <br />
+                            <p>{myData[1]?.operator_id}</p>   <br />
+                            <p>{myData[4]?.old_batch_no}</p><br />
+                            <p>{myData[4]?.target_production}</p>   <br />
                         </div>
                         <br />
                     </div>

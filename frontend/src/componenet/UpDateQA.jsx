@@ -1,6 +1,21 @@
 import React from 'react'
 import fac from '../assets/fac.jpg'
+import axios from 'axios'
+import { useEffect, useState } from 'react'
+
+
+
+
+
 function UpDateQA() {
+
+    const [myData, setMyData] = useState([]);
+
+    useEffect(() => {
+        axios.get("http://192.168.171.1:5173/getUsers")
+            .then((res) => setMyData(res.data.data))
+    }, [])
+
     return (
         <div className='bg-cyan-950 h-screen w-screen'>
             <div className="nav flex justify-between bg-slate-200 pt-4  p-2">
@@ -49,14 +64,14 @@ function UpDateQA() {
                     </div>
 
                     <ul className="font-semibold text-yellow-300">
-                        <li>Auto Filled:</li><br /><li>Auto Filled:</li>
+                        <li>{myData[0]?.productiondate}</li><br /><li>{myData[0]?.shift_id}</li>
                     </ul>
                     <ul className="font-bold text-white">
                         <li>Machine ID:</li><br /><li>Oprator Id:</li>
 
                     </ul>
                     <ul className="font-semibold text-yellow-300">
-                        <li>Auto Filled:</li><br /> <li>Auto Filled:</li>
+                        <li>{myData[2]?.machine_id}</li><br /> <li>{myData[0]?.operator_id}</li>
                     </ul>
 
                     <ul className="font-semibold text-white">
@@ -64,7 +79,7 @@ function UpDateQA() {
                     </ul>
                     <ul className="font-semibold text-yellow-300">
                         <li>
-                            <li>Auto Filled:</li><br />  <li>Auto Filled:</li>
+                            <li>{myData[0]?.batch_id}</li><br />  <li>{myData[0]?.part_id}</li>
                         </li>
                     </ul>
                     <ul className="font-semibold text-white">
@@ -72,7 +87,7 @@ function UpDateQA() {
 
                     </ul>
                     <ul className="font-semibold text-yellow-300">
-                        <li>Auto Filled:</li> <br /> <li>Auto Filled:</li>
+                        <li>{myData[0]?.total_part_production}</li> <br /> <li>{myData[0]?.rejected_parts}</li>
                     </ul>
                 </div>
 

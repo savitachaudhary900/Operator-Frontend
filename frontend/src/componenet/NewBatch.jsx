@@ -1,21 +1,24 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { FaPeopleRoof } from "react-icons/fa6";
 import image from '../assets/image.png'
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import axios from 'axios';
 
 
 function NewBatch() {
 
+    const [selects, setSelects] = useState();
 
-    const [users, setUsers] = useState([])
+    const [myData, setMyData] = useState([]);
 
     useEffect(() => {
-        axios.get('http://localhost:5173/getUsers')
-            .then(users => setUsers(users.data))
-            .catch(err => console.log(err))
+        axios.get("http://192.168.171.1:5173/getUsers")
+            .then((res) => setMyData(res.data.data))
     }, [])
 
+    const diffToast = () => {
+        alert("saved")
+    }
 
     return (
 
@@ -52,12 +55,12 @@ function NewBatch() {
 
                     </div>
                     <div className='font-semibold text-white text-2xl'>
-                        <p>Auto Encremental Value</p><br /> <br />
-                        <p>Auto Populated</p><br /> <br />
-                        <p>Auto Populated</p><br /> <br />
-                        <p>Auto Populated</p><br /> <br />
-                        <p>Auto Filled</p><br /> <br />
-                        <p>Auto Filled</p><br /> <br />
+                        <p>{myData[0]?.batch_id}</p><br /> <br />
+                        <p>{myData[1]?.machine_id}</p><br /> <br />
+                        <p>{myData[0]?.operator_id}</p><br /> <br />
+                        <p>{myData[0]?.shift_id}</p><br /> <br />
+                        <p>{myData[0]?. batch_start_date}</p><br /> <br />
+                        <p>{myData[0]?. downtime_start  }</p><br /> <br />
                     </div>
                     <div className='font-semibold text-white text-2xl'>
                         <p> Customer Name</p><br /> <br />
@@ -67,7 +70,7 @@ function NewBatch() {
                         <p>OLD Batch NO</p><br /> <br />
                         <p>Target Production </p><br /> <br />
 
-                        {
+                        {/* {
             users.map(user => {
         
                 <tr>
@@ -78,33 +81,54 @@ function NewBatch() {
 
 
             })
-        }
+        } */}
                     </div>
 
                     <div className='text-3xl'>
-                        <button className="relative flex justify-center items-center bg-slate-600 border text-white rounded  focus:ring ring-slate-500 ">
+                        <div className=''>
+                            {/* <h1>{selects}</h1> */}
+                            <select className='px-12 py-1.5 border bg-slate-500 text-white font-semibold' value={selects} onChange={e => setSelects(e.target.value)}>
+                                <option>select Customer</option>
+                                <option>{myData[0]?.end_customer_name}</option>
+                                {/* <option>naresh chaudhary</option>
+                                <option>harshal gothi</option>
+                                <option>prem modi</option>
+                                <option></option> */}
+                            </select></div>
+                        {/* <button className="relative flex justify-center items-center bg-slate-600 border text-white rounded  focus:ring ring-slate-500 ">
                             <p className="px-8 py-2 font-bold">Select Customer</p>
                             <span className="bordre-1  bg-black">
                                 <svg className="h-12 w-12 text-white" width="24" height="24" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path stroke="none" d="M0 0h24v24H0z" />  <polyline points="6 9 12 15 18 9" /></svg>
                             </span>
 
-                        </button><br />
-
+                        </button><br /> */}
+                        <br />
                         <div className=''>
-                            <input placeholder='' className='bg-black py-2 text-white  border'></input>
+                            <p className='bg-slate-500 px-9 py-1.5 border text-white font-semibold'>{myData[0]?.part_id}</p>
+                            {/* <input placeholder='' className='bg-black py-2 text-white  border'></input> */}
                         </div><br />
                         <div>
-                            <input placeholder='' className='bg-black text-white py-2 border'></input>
+                            <p className='bg-slate-500 border px-10 py-1.5 text-white font-semibold'>{myData[0]?.program_id}</p>
+                            {/* <input placeholder='' className='bg-black text-white py-2 border'></input> */}
                         </div><br />
-                        <button className="relative flex justify-center items-center bg-slate-600 border text-white rounded  focus:ring ring-slate-500 ">
+
+                        <div>
+                            <select className='bg-slate-500 text-white font-semibold px-10 py-1.5 border'>
+                                <option>batch type</option>
+                                <option>new batch details</option>
+                            </select>
+                        </div>
+                        {/* <button className="relative flex justify-center items-center bg-slate-600 border text-white rounded  focus:ring ring-slate-500 ">
                             <p className="px-20  text-2xl py-1 font-bold">Batch Type</p>
                             <span className="bordre-1  bg-black">
                                 <svg className="h-12 w-12 text-white" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                     <path stroke="none" d="M0 0h24v24H0z" />  <polyline points="6 9 12 15 18 9" /></svg>
                             </span>
 
-                        </button><br />
+                        </button>
+                         */}
+                        <br />
                         <div>
                             <input placeholder='' className='bg-black py-2 text-white border'></input>
                         </div><br />
@@ -112,12 +136,13 @@ function NewBatch() {
 
 
                         <div>
-                            <input placeholder='' className=' text-white bg-black py-2 border'></input>
+                            <p className='bg-slate-500 text-white font-semibold px-10 py-1.5 border'>{myData[0]?.target_production}</p>
+                            {/* <input placeholder='' className=' text-white bg-black py-2 border'></input> */}
                         </div><br /> <br /> <br /> <br />
-                        <button className='bg-green-600 px-20 py-2 text-2xl border-black  font-bold'>Save</button>
+                        <button onClick={diffToast} className='bg-green-600 shadow-black px-20 py-2 text-2xl border-black border  font-bold'>Save</button>
                     </div>
 
-                   
+
 
 
                 </div>
